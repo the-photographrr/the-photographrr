@@ -13,8 +13,10 @@
   <br />
   <sub>Click the studio to launch the <a href="https://the-photographrr.github.io/the-photographrr/">full-screen interactive 3D room</a> (hover books, zoom &amp; pan)</sub>
   <br /><br />
-  <sub>👆 Click the studio to launch the <a href="https://the-photographrr.github.io/the-photographrr/">full-screen interactive 3D room</a> (hover books, zoom &amp; pan)</sub>
-  <br /><br />
+  <a href="https://github.com/the-photographrr">
+    <img src="https://github-readme-stats.vercel.app/api?username=the-photographrr&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" alt="GitHub Statistics" />
+  </a>
+
   <a href="https://buymeacoffee.com/arunkarooth">
     <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000" alt="Buy Me a Coffee" />
   </a>
