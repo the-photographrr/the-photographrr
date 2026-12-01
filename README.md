@@ -7,11 +7,11 @@ Co-Founder & CTO @ ENTE AI • Full Stack Developer • Flutter Developer • AI
 </h3>
 
 <p align="center">
-  <a href="https://the-photographrr.github.io/the-photographrr/">
-    <img src="./dev_room_3d.svg" alt="Arun K — 3D Developer Studio" width="100%" />
-  </a>
+  <img src="./dev_room_3d.svg" alt="Arun K — 3D Developer Studio" width="100%" />
   <br />
-  <sub>👆 Click the studio to launch the <a href="https://the-photographrr.github.io/the-photographrr/">interactive 3D room</a> (hover books &amp; coffee cup) &bull; <a href="https://buymeacoffee.com/arunkarooth">☕ Buy me a coffee</a></sub>
+  <a href="https://buymeacoffee.com/arunkarooth">
+    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000" alt="Buy Me a Coffee" />
+  </a>
 </p>
 
 ---
@@ -36,4 +36,16 @@ Co-Founder & CTO @ ENTE AI • Full Stack Developer • Flutter Developer • AI
 * 🛠️ 3D-designed hardware products & ergonomic devices
 * ⚡ Intelligent productivity tools
 * 🌐 Modern web platforms powered by AI
+
+---
+
+## 📊 3D Contribution Skyline
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./contrib_3d_dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./contrib_3d_light.svg" />
+    <img alt="the-photographrr 3D Contributions" src="./contrib_3d_dark.svg" width="100%" />
+  </picture>
+</p>
 
