@@ -13,99 +13,58 @@
       margin: 0;
       padding: 0;
     }
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      padding: 24px;
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
       background: radial-gradient(circle at 50% 45%, #162238 0%, #090d16 100%);
       color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     }
-    .header {
-      text-align: center;
-    }
-    .header h1 {
-      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .header p {
-      margin-top: 6px;
-      font-size: 0.92rem;
-      color: #94a3b8;
-    }
-    .stage {
-      width: min(960px, 100%);
-      aspect-ratio: 440 / 426;
-      border-radius: 16px;
-      border: 1px solid #1e293b;
-      background: rgba(9, 13, 22, 0.55);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-    }
-    .stage object {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .actions {
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      font-size: 0.88rem;
-      color: #94a3b8;
     }
-    .btn {
-      display: inline-flex;
+    #stage-canvas {
+      width: 100%;
+      height: 100%;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      justify-content: center;
     }
-    .btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.92;
-    }
-    .btn-bmc {
-      background: #FFDD00;
-      color: #000000;
-      border: 1.5px solid #000000;
-    }
-    .btn-gh {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #334155;
+    #stage-canvas svg,
+    #stage-canvas object {
+      width: min(96vw, 96vh);
+      height: min(96vw, 96vh);
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
     }
   </style>
 </head>
 <body>
-  <header class="header">
-    <h1>Arun K (@the-photographrr) — Interactive 3D Studio</h1>
-    <p>Hover any book on the shelf to inspect a skill &bull; Click the coffee cup to support</p>
-  </header>
+  <div id="viewport">
+    <div id="stage-canvas">
+      <object type="image/svg+xml" data="./dev_room_3d.svg" aria-label="Interactive 3D Developer Studio">
+        <img src="./dev_room_3d.svg" alt="Arun K — 3D Developer Studio" />
+      </object>
+    </div>
+  </div>
 
-  <main class="stage">
-    <object type="image/svg+xml" data="./dev_room_3d.svg" aria-label="Interactive 3D Developer Studio">
-      <img src="./dev_room_3d.svg" alt="Arun K — 3D Developer Studio" />
-    </object>
-  </main>
-
-  <footer class="actions">
-    <a class="btn btn-bmc" href="https://buymeacoffee.com/arunkarooth" target="_blank" rel="noopener noreferrer">
-      ☕ Buy me a coffee
-    </a>
-    <a class="btn btn-gh" href="https://github.com/the-photographrr" target="_blank" rel="noopener noreferrer">
-      GitHub Profile
-    </a>
-  </footer>
+  <script>
+    fetch("./dev_room_3d.svg")
+      .then((res) => (res.ok ? res.text() : Promise.reject()))
+      .then((svgText) => {
+        document.getElementById("stage-canvas").innerHTML = svgText;
+      })
+      .catch(() => {
+        // Fallback to <object> already rendered in DOM
+      });
+  </script>
 </body>
 </html>

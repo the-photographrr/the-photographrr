@@ -7,8 +7,14 @@
 </p>
 
 <p align="center">
-  <img src="./dev_room_3d.svg" alt="Arun K — 3D Developer Studio" width="100%" />
+  <a href="https://the-photographrr.github.io/the-photographrr/">
+    <img src="./dev_room_3d.svg" alt="Arun K — 3D Developer Studio" width="100%" />
+  </a>
   <br />
+  <sub>Click the studio to launch the <a href="https://the-photographrr.github.io/the-photographrr/">full-screen interactive 3D room</a> (hover books, zoom &amp; pan)</sub>
+  <br /><br />
+  <sub>👆 Click the studio to launch the <a href="https://the-photographrr.github.io/the-photographrr/">full-screen interactive 3D room</a> (hover books, zoom &amp; pan)</sub>
+  <br /><br />
   <a href="https://buymeacoffee.com/arunkarooth">
     <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000" alt="Buy Me a Coffee" />
   </a>
