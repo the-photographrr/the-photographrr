@@ -7,7 +7,11 @@ Co-Founder & CTO @ ENTE AI • Full Stack Developer • Flutter Developer • AI
 </h3>
 
 <p align="center">
-  <img src="./dev_room_3d.svg" alt="Arun K — 3D Developer Studio" width="100%" />
+  <a href="https://the-photographrr.github.io/the-photographrr/">
+    <img src="./dev_room_3d.svg" alt="Arun K — 3D Developer Studio" width="100%" />
+  </a>
+  <br />
+  <sub>👆 Click the studio to launch the <a href="https://the-photographrr.github.io/the-photographrr/">interactive 3D room</a> (hover books &amp; coffee cup) &bull; <a href="https://buymeacoffee.com/arunkarooth">☕ Buy me a coffee</a></sub>
 </p>
 
 ---
@@ -32,16 +36,4 @@ Co-Founder & CTO @ ENTE AI • Full Stack Developer • Flutter Developer • AI
 * 🛠️ 3D-designed hardware products & ergonomic devices
 * ⚡ Intelligent productivity tools
 * 🌐 Modern web platforms powered by AI
-
----
-
-## 📊 3D Contribution Skyline
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./contrib_3d_dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./contrib_3d_light.svg" />
-    <img alt="the-photographrr 3D Contributions" src="./contrib_3d_dark.svg" />
-  </picture>
-</p>
 
