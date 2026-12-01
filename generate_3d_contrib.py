@@ -154,17 +154,31 @@ def build_svg(calendar: dict, theme_name: str = "dark") -> str:
 
     svg = [
         '<svg width="860" height="540" viewBox="0 0 860 540" xmlns="http://www.w3.org/2000/svg">',
+        "<defs>",
+        '  <filter id="peakGlow" x="-40%" y="-40%" width="180%" height="180%">',
+        '    <feGaussianBlur stdDeviation="2.4" result="blur"/>',
+        '    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>',
+        "  </filter>",
+        "</defs>",
         "<style>",
         f'  .bg {{ fill: {t["bg"]}; }}',
         f'  .title {{ font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: {t["title"]}; }}',
         f'  .stat-label {{ font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: {t["stat_label"]}; }}',
-        f'  .stat-num {{ font: 800 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: {t["stat_num"]}; }}',
+        f'  .stat-num {{ font: 800 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: {t["stat_num"]}; animation: statPulse 3.2s ease-in-out infinite; }}',
         f'  .stat-sub {{ font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: {t["stat_sub"]}; }}',
         "  .bar { opacity: 0; animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }",
+        "  .bar-active { opacity: 0; animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards, waveFloat 4.2s ease-in-out infinite; }",
+        "  .bar-peak { opacity: 0; animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards, waveFloat 3.4s ease-in-out infinite, peakPulse 2.4s ease-in-out infinite; }",
+        "  .live-dot { animation: dotPulse 1.8s ease-in-out infinite; }",
         "  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }",
+        "  @keyframes waveFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }",
+        "  @keyframes peakPulse { 0%, 100% { filter: drop-shadow(0 0 2px rgba(57, 211, 83, 0.5)); } 50% { filter: drop-shadow(0 0 7px rgba(57, 211, 83, 0.95)); } }",
+        "  @keyframes statPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }",
+        "  @keyframes dotPulse { 0%, 100% { opacity: 1; r: 4; } 50% { opacity: 0.35; r: 2.8; } }",
         "</style>",
         f'<rect class="bg" width="860" height="540" rx="12" stroke="{t["border"]}" stroke-width="1"/>',
-        f'<text x="28" y="36" class="title">{stats["total"]:,} contributions in the last year (@{GITHUB_USERNAME})</text>',
+        f'<circle cx="28" cy="31" r="4" fill="{t["stat_num"]}" class="live-dot"/>',
+        f'<text x="40" y="36" class="title">{stats["total"]:,} contributions in the last year (@{GITHUB_USERNAME})</text>',
         f'<line x1="0" y1="54" x2="860" y2="54" stroke="{t["divider"]}" stroke-width="1"/>',
     ]
 
@@ -189,7 +203,17 @@ def build_svg(calendar: dict, theme_name: str = "dark") -> str:
             t_left = (cx - TILE_W, cy - h)
 
             delay = round((w_idx * 0.015) + (d_idx * 0.02), 3)
-            svg.append(f'<g class="bar" style="animation-delay: {delay}s">')
+            wave_delay = round(0.8 + (w_idx * 0.05) + (d_idx * 0.06), 3)
+            if lvl == 4:
+                bar_cls = "bar-peak"
+                anim_style = f"animation-delay: {delay}s, {wave_delay}s, {wave_delay}s"
+            elif count > 0:
+                bar_cls = "bar-active"
+                anim_style = f"animation-delay: {delay}s, {wave_delay}s"
+            else:
+                bar_cls = "bar"
+                anim_style = f"animation-delay: {delay}s"
+            svg.append(f'<g class="{bar_cls}" style="{anim_style}">')
             svg.append(f"<title>{day['date']}: {count} contributions</title>")
             svg.append(
                 f'<polygon points="{t_top[0]},{t_top[1]} {t_right[0]},{t_right[1]} {t_bottom[0]},{t_bottom[1]} {t_left[0]},{t_left[1]}" fill="{top_c}"/>'
