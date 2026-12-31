@@ -23,7 +23,7 @@
 </style>
 <rect class="bg" width="860" height="540" rx="12" stroke="#d0d7de" stroke-width="1"/>
 <circle cx="28" cy="31" r="4" fill="#1a7f37" class="live-dot"/>
-<text x="40" y="36" class="title">694 contributions in the last year (@the-photographrr)</text>
+<text x="40" y="36" class="title">696 contributions in the last year (@the-photographrr)</text>
 <line x1="0" y1="54" x2="860" y2="54" stroke="#eaeef2" stroke-width="1"/>
 <g class="bar" style="animation-delay: 0.0s">
 <title>2025-12-28: 0 contributions</title>
@@ -2233,14 +2233,14 @@
 <polygon points="686,497 698,503 698,511 686,505" fill="#85d392"/>
 <polygon points="698,503 710,497 710,505 698,511" fill="#6ebc7b"/>
 </g>
-<g class="bar" style="animation-delay: 0.86s">
-<title>2026-12-31: 0 contributions</title>
-<polygon points="686,502 698,508 686,514 674,508" fill="#ebedf0"/>
-<polygon points="674,508 686,514 686,517 674,511" fill="#dfe2e6"/>
-<polygon points="686,514 698,508 698,511 686,517" fill="#d0d4d9"/>
+<g class="bar-active" style="animation-delay: 0.86s, 3.64s">
+<title>2026-12-31: 2 contributions</title>
+<polygon points="686,497 698,503 686,509 674,503" fill="#9be9a8"/>
+<polygon points="674,503 686,509 686,517 674,511" fill="#85d392"/>
+<polygon points="686,509 698,503 698,511 686,517" fill="#6ebc7b"/>
 </g>
 <text x="615" y="105" class="stat-label" text-anchor="end">1 year total</text>
-<text x="615" y="142" class="stat-num" text-anchor="end">694</text>
+<text x="615" y="142" class="stat-num" text-anchor="end">696</text>
 <text x="625" y="124" class="title">contributions</text>
 <text x="625" y="141" class="stat-sub">Dec 28 — Dec 31</text>
 <text x="615" y="190" class="stat-label" text-anchor="end">Busiest day</text>
@@ -2252,7 +2252,7 @@
 <text x="155" y="364" class="title">days</text>
 <text x="155" y="381" class="stat-sub">Jul 01 — Jul 10</text>
 <text x="145" y="425" class="stat-label" text-anchor="end">Current streak</text>
-<text x="145" y="462" class="stat-num" text-anchor="end">1</text>
+<text x="145" y="462" class="stat-num" text-anchor="end">2</text>
 <text x="155" y="444" class="title">days</text>
-<text x="155" y="461" class="stat-sub">Dec 30 — Dec 30</text>
+<text x="155" y="461" class="stat-sub">Dec 30 — Dec 31</text>
 </svg>
